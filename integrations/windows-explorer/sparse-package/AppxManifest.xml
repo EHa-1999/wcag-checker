@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ─────────────────────────────────────────────────────────────────────────────
+  WCAG Explorer Extension — Sparse Package Manifest (Windows 11)
+
+  Dit manifest geeft de shell extension een "app identity" waardoor het
+  verschijnt in het nieuwe Windows 11 contextmenu (niet alleen onder
+  "Meer opties weergeven").
+
+  Bouw het sparse package met:
+    makeappx.exe pack /d sparse-package /p WcagExplorer.msix
+    signtool.exe sign /fd SHA256 /a /f cert.pfx /p wachtwoord WcagExplorer.msix
+  ─────────────────────────────────────────────────────────────────────────────
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  IgnorableNamespaces="rescap">
+
+  <Identity
+    Name="NlOverheid.Wcag.ExplorerExtension"
+    Publisher="CN=WCAG Toegankelijkheidsproject, O=Nederlandse Overheid, C=NL"
+    Version="1.0.0.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>WCAG Toegankelijkheidscontrole</DisplayName>
+    <PublisherDisplayName>WCAG Toegankelijkheidsproject</PublisherDisplayName>
+    <Description>Windows Verkenner extensie voor WCAG 2.1 AA documentcontrole</Description>
+    <Logo>Assets\logo-50.png</Logo>
+  </Properties>
+
+  <Resources>
+    <Resource Language="nl-NL" />
+  </Resources>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop"
+                        MinVersion="10.0.19041.0"
+                        MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+  <Applications>
+    <Application Id="WcagExplorer"
+                 Executable="WcagExplorerExtension.dll"
+                 EntryPoint="Windows.FullTrustApplication">
+
+      <Extensions>
+        <!--
+          COM Server registratie: koppelt de CLSID aan de DLL
+          zodat Windows de shell extension kan laden.
+        -->
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="WCAG Toegankelijkheidscontrole">
+              <com:Class
+                Id="A7B3C4D5-E6F7-4A8B-9C0D-1E2F3A4B5C6D"
+                Path="WcagExplorerExtension.comhost.dll"
+                ThreadingModel="Both"
+                DisplayName="WCAG Context Menu Handler" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+
+        <!--
+          File Explorer Context Menu: registreert de extensie
+          voor .docx bestanden in het nieuwe Windows 11 contextmenu.
+        -->
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop5:ItemType Type=".docx">
+              <desktop5:Verb
+                Id="WcagCheck"
+                Clsid="A7B3C4D5-E6F7-4A8B-9C0D-1E2F3A4B5C6D" />
+            </desktop5:ItemType>
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

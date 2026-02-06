@@ -1,0 +1,27 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# WCAG Checker — Docker Compose
+#
+# Start: docker compose up -d
+# Stop:  docker compose down
+#
+# Services:
+#   wcag-service  — Standalone REST API + web dashboard (port 8080)
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  wcag-service:
+    build: .
+    image: wcag-checker:4.0
+    container_name: wcag-checker
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=production
+      - JAVA_OPTS=-Xmx512m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped

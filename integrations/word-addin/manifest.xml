@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <!-- === Basis metadata === -->
+  <Id>a1b2c3d4-e5f6-7890-abcd-wcagchecker01</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>WCAG Toegankelijkheidscontrole</ProviderName>
+  <DefaultLocale>nl-nl</DefaultLocale>
+  <DisplayName DefaultValue="WCAG Toegankelijkheidscontrole" />
+  <Description DefaultValue="Controleert Word-documenten op WCAG-toegankelijkheid via de NiFi backend service. Toont bevindingen als inline annotaties in het document." />
+
+  <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-64.png" />
+  <SupportUrl DefaultValue="https://github.com/your-org/wcag-word-addin/issues" />
+
+  <AppDomains>
+    <AppDomain>https://localhost:3000</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Document" />
+  </Hosts>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/taskpane.html" />
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <!-- === Ribbon-integratie === -->
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+                    xsi:type="VersionOverridesV1_0">
+
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+
+          <!-- Functie-command: sneltoets check -->
+          <FunctionFile resid="Commands.Url" />
+
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="WcagGroup">
+                <Label resid="WcagGroup.Label" />
+
+                <!-- Knop 1: Open het taskpane -->
+                <Control xsi:type="Button" id="ShowTaskpane">
+                  <Label resid="ShowTaskpane.Label" />
+                  <Supertip>
+                    <Title resid="ShowTaskpane.Label" />
+                    <Description resid="ShowTaskpane.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16" />
+                    <bt:Image size="32" resid="Icon.32x32" />
+                    <bt:Image size="80" resid="Icon.80x80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>WcagTaskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+
+                <!-- Knop 2: Directe check (zonder taskpane) -->
+                <Control xsi:type="Button" id="QuickCheck">
+                  <Label resid="QuickCheck.Label" />
+                  <Supertip>
+                    <Title resid="QuickCheck.Label" />
+                    <Description resid="QuickCheck.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16" />
+                    <bt:Image size="32" resid="Icon.32x32" />
+                    <bt:Image size="80" resid="Icon.80x80" />
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>quickCheck</FunctionName>
+                  </Action>
+                </Control>
+
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="https://localhost:3000/assets/icon-16.png" />
+        <bt:Image id="Icon.32x32" DefaultValue="https://localhost:3000/assets/icon-32.png" />
+        <bt:Image id="Icon.80x80" DefaultValue="https://localhost:3000/assets/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html" />
+        <bt:Url id="Commands.Url" DefaultValue="https://localhost:3000/commands.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="WcagGroup.Label" DefaultValue="Toegankelijkheid" />
+        <bt:String id="ShowTaskpane.Label" DefaultValue="WCAG Controle" />
+        <bt:String id="QuickCheck.Label" DefaultValue="Snelle Check" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="ShowTaskpane.Tooltip"
+                   DefaultValue="Open het WCAG-controlepaneel om uw document te controleren op toegankelijkheid." />
+        <bt:String id="QuickCheck.Tooltip"
+                   DefaultValue="Voer direct een snelle WCAG-controle uit op het huidige document." />
+      </bt:LongStrings>
+    </Resources>
+
+  </VersionOverrides>
+</OfficeApp>

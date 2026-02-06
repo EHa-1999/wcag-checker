@@ -1,0 +1,17 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# WCAG Toegankelijkheidscontrole — Nemo Action (Verbinding testen)
+# ─────────────────────────────────────────────────────────────────────────────
+
+[Nemo Action]
+Active=true
+Name=WCAG Verbinding testen
+Name[nl]=WCAG Verbinding testen
+Comment=Test of de NiFi WCAG-service bereikbaar is
+Comment[nl]=Test of de NiFi WCAG-service bereikbaar is
+Exec=<wcag-check.sh --test>
+Icon-Name=network-transmit-receive
+Selection=any
+Extensions=any;
+Dependencies=curl;
+EscapeSpaces=true
+Terminal=false

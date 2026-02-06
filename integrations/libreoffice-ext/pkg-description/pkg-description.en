@@ -1,0 +1,17 @@
+WCAG Accessibility Checker for LibreOffice Writer
+
+Checks Writer documents against WCAG 2.1 AA accessibility guidelines
+using an Apache NiFi backend service. Findings are placed as annotations
+(comments) directly in the document.
+
+Features:
+- 18 WCAG checks on document structure, alt-text, contrast, and more
+- Findings as Word comments on the relevant paragraphs
+- Menu integration: Tools > WCAG Accessibility
+- Toolbar button for quick checking
+- Configurable NiFi endpoint
+
+Part of the WCAG project for the Dutch government,
+in compliance with the Digital Government Act (Wdo).
+
+License: EUPL-1.2

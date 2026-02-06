@@ -1,0 +1,17 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# WCAG Toegankelijkheidscontrole — Nemo Action (Controleren + Rapport opslaan)
+# ─────────────────────────────────────────────────────────────────────────────
+
+[Nemo Action]
+Active=true
+Name=WCAG Controleren + Rapport opslaan
+Name[nl]=WCAG Controleren + Rapport opslaan
+Comment=Controleer en sla het JSON-rapport op naast het document
+Comment[nl]=Controleer en sla het JSON-rapport op naast het document
+Exec=<wcag-check.sh --save-report %F>
+Icon-Name=document-save
+Selection=notnone
+Extensions=docx;
+Dependencies=curl;
+EscapeSpaces=true
+Terminal=false

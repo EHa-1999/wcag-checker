@@ -1,0 +1,20 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# WCAG Toegankelijkheidscontrole — Nemo Action (Document controleren)
+#
+# Plaatsen in: ~/.local/share/nemo/actions/
+# Of systemwide: /usr/share/nemo/actions/
+# ─────────────────────────────────────────────────────────────────────────────
+
+[Nemo Action]
+Active=true
+Name=WCAG Controleren
+Name[nl]=WCAG Controleren
+Comment=Controleer document op WCAG 2.1 AA toegankelijkheid
+Comment[nl]=Controleer document op WCAG 2.1 AA toegankelijkheid
+Exec=<wcag-check.sh %F>
+Icon-Name=document-properties
+Selection=notnone
+Extensions=docx;
+Dependencies=curl;
+EscapeSpaces=true
+Terminal=false

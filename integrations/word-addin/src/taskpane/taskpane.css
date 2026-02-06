@@ -1,0 +1,535 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WCAG Toegankelijkheidscontrole — Word Add-in Taskpane Styles
+   Consistent met Microsoft Fluent UI / Office design language
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── Reset & Basis ────────────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #323130;
+    background: #faf9f8;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 { font-weight: 600; }
+
+/* ─── Header ───────────────────────────────────────────────────────── */
+.wcag-header {
+    background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+    color: #fff;
+    padding: 14px 16px 12px;
+}
+
+.wcag-header__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wcag-header__icon {
+    font-size: 20px;
+}
+
+.wcag-header__title h1 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.wcag-header__subtitle {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+
+/* ─── Verbindingsbanner ────────────────────────────────────────────── */
+.connection-banner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    font-size: 11px;
+    border-bottom: 1px solid #edebe9;
+    background: #fff;
+}
+
+.connection-banner__icon {
+    font-size: 8px;
+}
+
+.connection-banner--ok .connection-banner__icon { color: #107c10; }
+.connection-banner--error .connection-banner__icon { color: #d13438; }
+.connection-banner--unknown .connection-banner__icon { color: #c8c6c4; }
+
+.btn-icon {
+    margin-left: auto;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    color: #605e5c;
+    transition: background 0.15s;
+}
+
+.btn-icon:hover {
+    background: #f3f2f1;
+}
+
+/* ─── Instellingen paneel ──────────────────────────────────────────── */
+.settings-panel {
+    background: #fff;
+    border-bottom: 1px solid #edebe9;
+    padding: 12px 16px 16px;
+}
+
+.settings-panel__title {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #323130;
+}
+
+.settings-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #605e5c;
+    margin-bottom: 4px;
+    margin-top: 8px;
+}
+
+.settings-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #c8c6c4;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    transition: border-color 0.15s;
+}
+
+.settings-input:focus {
+    outline: none;
+    border-color: #0078d4;
+    box-shadow: 0 0 0 1px #0078d4;
+}
+
+.settings-panel__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ─── Buttons ──────────────────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, opacity 0.15s;
+    text-decoration: none;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn--primary {
+    background: #0078d4;
+    color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+    background: #106ebe;
+}
+
+.btn--secondary {
+    background: #f3f2f1;
+    color: #323130;
+    border: 1px solid #c8c6c4;
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background: #e1dfdd;
+}
+
+.btn--large {
+    padding: 12px 16px;
+    font-size: 14px;
+}
+
+.btn--full {
+    width: 100%;
+}
+
+.btn--half {
+    flex: 1;
+}
+
+.btn__icon {
+    font-size: 16px;
+}
+
+/* ─── Secties ──────────────────────────────────────────────────────── */
+main {
+    flex: 1;
+    padding: 0 16px;
+}
+
+.action-section {
+    padding: 14px 0;
+}
+
+.action-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* ─── Voortgang ────────────────────────────────────────────────────── */
+.progress-section {
+    padding: 12px 0;
+}
+
+.progress-bar {
+    height: 4px;
+    background: #edebe9;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar__fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0078d4, #2b88d8);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: #605e5c;
+    margin-top: 6px;
+    text-align: center;
+}
+
+/* ─── Status badge ─────────────────────────────────────────────────── */
+.summary-section {
+    padding: 12px 0;
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.status-badge--pass {
+    background: #dff6dd;
+    color: #107c10;
+    border: 1px solid #a7e3a5;
+}
+
+.status-badge--review {
+    background: #fff4ce;
+    color: #835c00;
+    border: 1px solid #f2c94c;
+}
+
+.status-badge--fail {
+    background: #fde7e9;
+    color: #d13438;
+    border: 1px solid #f1a7a9;
+}
+
+/* ─── Samenvatting cards ───────────────────────────────────────────── */
+.summary-cards {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.summary-card {
+    flex: 1;
+    text-align: center;
+    padding: 10px 6px;
+    border-radius: 6px;
+    border: 1px solid #edebe9;
+    background: #fff;
+}
+
+.summary-card__count {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.summary-card__label {
+    display: block;
+    font-size: 10px;
+    color: #605e5c;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.summary-card--error .summary-card__count { color: #d13438; }
+.summary-card--warning .summary-card__count { color: #ca5010; }
+.summary-card--info .summary-card__count { color: #0078d4; }
+
+/* ─── Filter ───────────────────────────────────────────────────────── */
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    font-size: 11px;
+    color: #605e5c;
+    margin-right: 4px;
+}
+
+.filter-btn {
+    background: #f3f2f1;
+    border: 1px solid #e1dfdd;
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+}
+
+.filter-btn:hover {
+    background: #e1dfdd;
+}
+
+.filter-btn--active {
+    background: #0078d4;
+    color: #fff;
+    border-color: #0078d4;
+}
+
+/* ─── Bevindingen lijst ────────────────────────────────────────────── */
+.findings-section {
+    padding-bottom: 16px;
+}
+
+.findings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Individuele bevinding kaart */
+.finding-card {
+    background: #fff;
+    border: 1px solid #edebe9;
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.finding-card:hover {
+    border-color: #0078d4;
+    box-shadow: 0 1px 4px rgba(0, 120, 212, 0.15);
+}
+
+.finding-card:focus-visible {
+    outline: 2px solid #0078d4;
+    outline-offset: 1px;
+}
+
+.finding-card__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.finding-card__severity {
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.finding-card__criterion {
+    font-size: 11px;
+    color: #605e5c;
+    background: #f3f2f1;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.finding-card__message {
+    font-size: 12px;
+    color: #323130;
+    line-height: 1.4;
+}
+
+.finding-card__suggestion {
+    font-size: 11px;
+    color: #605e5c;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid #f3f2f1;
+}
+
+.finding-card__suggestion::before {
+    content: "💡 ";
+}
+
+.finding-card__location {
+    font-size: 10px;
+    color: #a19f9d;
+    margin-top: 4px;
+}
+
+/* Severity borders */
+.finding-card--ERROR { border-left: 3px solid #d13438; }
+.finding-card--WARNING { border-left: 3px solid #ca5010; }
+.finding-card--INFO { border-left: 3px solid #0078d4; }
+
+/* ─── Lege state ───────────────────────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 32px 16px;
+}
+
+.empty-state__icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.empty-state__text {
+    font-size: 14px;
+    color: #323130;
+    margin-bottom: 8px;
+}
+
+.empty-state__sub {
+    font-size: 12px;
+    color: #605e5c;
+}
+
+/* ─── Foutmelding ──────────────────────────────────────────────────── */
+.error-section {
+    padding: 12px 0;
+}
+
+.error-box {
+    background: #fde7e9;
+    border: 1px solid #f1a7a9;
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+}
+
+.error-box__icon {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.error-box__text {
+    font-size: 12px;
+    color: #a4262c;
+    margin-bottom: 10px;
+    word-break: break-word;
+}
+
+/* ─── Footer ───────────────────────────────────────────────────────── */
+.wcag-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    font-size: 10px;
+    color: #a19f9d;
+    border-top: 1px solid #edebe9;
+    background: #fff;
+}
+
+/* ─── Animaties ────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.finding-card {
+    animation: fadeIn 0.2s ease forwards;
+}
+
+.finding-card:nth-child(2) { animation-delay: 0.03s; }
+.finding-card:nth-child(3) { animation-delay: 0.06s; }
+.finding-card:nth-child(4) { animation-delay: 0.09s; }
+.finding-card:nth-child(5) { animation-delay: 0.12s; }
+
+/* ─── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c8c6c4;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a19f9d;
+}
+
+/* ─── Accessibility ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .finding-card {
+        animation: none;
+    }
+    .progress-bar__fill {
+        transition: none;
+    }
+}
+
+/* High contrast mode */
+@media (forced-colors: active) {
+    .btn--primary {
+        border: 1px solid ButtonText;
+    }
+    .finding-card {
+        border: 1px solid ButtonText;
+    }
+    .status-badge {
+        border: 1px solid ButtonText;
+    }
+}

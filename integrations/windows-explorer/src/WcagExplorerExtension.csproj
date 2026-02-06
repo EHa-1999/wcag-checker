@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableComHosting>true</EnableComHosting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>NlOverheid.Wcag.Explorer</RootNamespace>
+    <AssemblyName>WcagExplorerExtension</AssemblyName>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.0.0</Version>
+    <Authors>WCAG Toegankelijkheidsproject</Authors>
+    <Description>Windows Verkenner shell extensie voor WCAG toegankelijkheidscontrole</Description>
+    <Copyright>Copyright © 2025, bijdragers aan het WCAG Accessibility Checker project</Copyright>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>WcagExplorer.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- SharpShell voor Windows Explorer context menu integratie -->
+    <PackageReference Include="SharpShell" Version="2.7.*" />
+    <!-- JSON serialisatie (System.Text.Json is in SDK maar we willen
+         dezelfde types als de NiFi backend) -->
+    <PackageReference Include="System.Text.Json" Version="8.0.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\wcag-check.ico" LogicalName="wcag-check.ico" />
+    <EmbeddedResource Include="Resources\wcag-pass.ico" LogicalName="wcag-pass.ico" />
+    <EmbeddedResource Include="Resources\wcag-fail.ico" LogicalName="wcag-fail.ico" />
+    <EmbeddedResource Include="Resources\wcag-review.ico" LogicalName="wcag-review.ico" />
+  </ItemGroup>
+
+</Project>

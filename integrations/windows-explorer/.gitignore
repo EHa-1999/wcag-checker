@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+dist/
+*.msix
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Strong name key (genereer lokaal)
+*.snk
+*.pfx
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# NuGet
+packages/

@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# WCAG Toegankelijkheidscontrole — KDE Dolphin Service Menu
+#
+# Plaatsen in: ~/.local/share/kio/servicemenus/
+# Of systemwide: /usr/share/kio/servicemenus/
+#
+# Voegt WCAG-controle opties toe aan het rechtermuisknopmenu van
+# .docx bestanden in Dolphin (KDE Plasma).
+# ─────────────────────────────────────────────────────────────────────────────
+
+[Desktop Entry]
+Type=Service
+MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;
+Actions=wcagCheck;wcagCheckSave;wcagTest;wcagSettings
+Icon=document-properties
+X-KDE-Submenu=WCAG Toegankelijkheid
+X-KDE-Submenu[nl]=WCAG Toegankelijkheid
+
+# ─── Controleren ─────────────────────────────────────────────────────────────
+
+[Desktop Action wcagCheck]
+Name=Controleren
+Name[nl]=Controleren
+Icon=document-properties
+Exec=wcag-check.sh --gui=kdialog %U
+
+# ─── Controleren + Rapport opslaan ───────────────────────────────────────────
+
+[Desktop Action wcagCheckSave]
+Name=Controleren + Rapport opslaan
+Name[nl]=Controleren + Rapport opslaan
+Icon=document-save
+Exec=wcag-check.sh --gui=kdialog --save-report %U
+
+# ─── Verbinding testen ───────────────────────────────────────────────────────
+
+[Desktop Action wcagTest]
+Name=Verbinding testen
+Name[nl]=Verbinding testen
+Icon=network-transmit-receive
+Exec=wcag-check.sh --gui=kdialog --test
+
+# ─── Instellingen ────────────────────────────────────────────────────────────
+
+[Desktop Action wcagSettings]
+Name=Instellingen...
+Name[nl]=Instellingen...
+Icon=preferences-system
+Exec=wcag-check.sh --gui=kdialog --settings

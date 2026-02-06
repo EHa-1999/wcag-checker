@@ -1,0 +1,17 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# WCAG Toegankelijkheidscontrole — Nemo Action (Instellingen)
+# ─────────────────────────────────────────────────────────────────────────────
+
+[Nemo Action]
+Active=true
+Name=WCAG Instellingen...
+Name[nl]=WCAG Instellingen...
+Comment=Configureer het NiFi-endpoint en andere opties
+Comment[nl]=Configureer het NiFi-endpoint en andere opties
+Exec=<wcag-check.sh --settings>
+Icon-Name=preferences-system
+Selection=any
+Extensions=any;
+Dependencies=curl;
+EscapeSpaces=true
+Terminal=false

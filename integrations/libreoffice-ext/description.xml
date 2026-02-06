@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description
+    xmlns="http://openoffice.org/extensions/description/2006"
+    xmlns:dep="http://openoffice.org/extensions/description/2006"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <identifier value="nl.overheid.wcag.WcagChecker" />
+    <version value="1.0.0" />
+
+    <display-name>
+        <name lang="nl">WCAG Toegankelijkheidscontrole</name>
+        <name lang="en">WCAG Accessibility Checker</name>
+    </display-name>
+
+    <extension-description>
+        <src lang="nl" xlink:href="pkg-description/pkg-description.nl" />
+        <src lang="en" xlink:href="pkg-description/pkg-description.en" />
+    </extension-description>
+
+    <platform value="all" />
+
+    <dependencies>
+        <LibreOffice-minimal-version value="7.0"
+            dep:name="LibreOffice 7.0 of hoger" />
+    </dependencies>
+
+    <publisher>
+        <name lang="nl" xlink:href="https://github.com/your-org/wcag-checker">WCAG Accessibility Checker Project</name>
+    </publisher>
+
+    <registration>
+        <simple-license accept-by="admin" suppress-on-update="true">
+            <license-text lang="nl" xlink:href="LICENSE" />
+        </simple-license>
+    </registration>
+
+</description>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WCAG Toegankelijkheidscontrole</title>
+
+    <!-- Office.js -->
+    <script src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+
+    <!-- Fluent UI (Microsoft design system) -->
+    <link rel="stylesheet"
+          href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css" />
+
+    <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body class="ms-Fabric" dir="ltr">
+
+    <!-- ═══ Header ═══ -->
+    <header class="wcag-header">
+        <div class="wcag-header__title">
+            <span class="wcag-header__icon" aria-hidden="true">♿</span>
+            <h1>WCAG Controle</h1>
+        </div>
+        <div class="wcag-header__subtitle">Toegankelijkheidscontrole voor Word</div>
+    </header>
+
+    <!-- ═══ Verbindingsstatus ═══ -->
+    <div id="connection-banner" class="connection-banner connection-banner--unknown">
+        <span id="connection-icon" class="connection-banner__icon">●</span>
+        <span id="connection-text">Verbinding controleren...</span>
+        <button id="btn-settings" class="btn-icon" title="Instellingen"
+                aria-label="Instellingen openen">⚙</button>
+    </div>
+
+    <!-- ═══ Instellingen (verborgen) ═══ -->
+    <div id="settings-panel" class="settings-panel" hidden>
+        <h2 class="settings-panel__title">Instellingen</h2>
+
+        <label class="settings-label" for="input-endpoint">
+            NiFi Endpoint URL
+        </label>
+        <input id="input-endpoint"
+               class="ms-TextField-field settings-input"
+               type="url"
+               placeholder="https://nifi-server:8443/wcag/check"
+               value="https://localhost:8443/wcag/check" />
+
+        <label class="settings-label" for="input-timeout">
+            Timeout (seconden)
+        </label>
+        <input id="input-timeout"
+               class="ms-TextField-field settings-input"
+               type="number"
+               min="5" max="300"
+               value="60" />
+
+        <div class="settings-panel__actions">
+            <button id="btn-save-settings" class="btn btn--primary">Opslaan</button>
+            <button id="btn-cancel-settings" class="btn btn--secondary">Annuleren</button>
+        </div>
+    </div>
+
+    <!-- ═══ Hoofdacties ═══ -->
+    <main id="main-content">
+
+        <section class="action-section">
+            <button id="btn-check" class="btn btn--primary btn--large btn--full">
+                <span class="btn__icon" aria-hidden="true">🔍</span>
+                Document controleren
+            </button>
+
+            <div class="action-row">
+                <button id="btn-clear" class="btn btn--secondary btn--half" disabled>
+                    Annotaties wissen
+                </button>
+                <button id="btn-recheck" class="btn btn--secondary btn--half" disabled>
+                    Opnieuw controleren
+                </button>
+            </div>
+        </section>
+
+        <!-- ═══ Voortgangsbalk ═══ -->
+        <section id="progress-section" class="progress-section" hidden>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-bar__fill" style="width: 0%"></div>
+            </div>
+            <p id="progress-text" class="progress-text">Voorbereiden...</p>
+        </section>
+
+        <!-- ═══ Samenvatting ═══ -->
+        <section id="summary-section" class="summary-section" hidden>
+            <div id="status-badge" class="status-badge">
+                <span id="status-icon" class="status-badge__icon"></span>
+                <span id="status-text" class="status-badge__text"></span>
+            </div>
+
+            <div class="summary-cards">
+                <div class="summary-card summary-card--error">
+                    <span class="summary-card__count" id="count-errors">0</span>
+                    <span class="summary-card__label">Fouten</span>
+                </div>
+                <div class="summary-card summary-card--warning">
+                    <span class="summary-card__count" id="count-warnings">0</span>
+                    <span class="summary-card__label">Waarschuwingen</span>
+                </div>
+                <div class="summary-card summary-card--info">
+                    <span class="summary-card__count" id="count-infos">0</span>
+                    <span class="summary-card__label">Info</span>
+                </div>
+            </div>
+
+            <!-- Filter -->
+            <div class="filter-row">
+                <label class="filter-label">Toon:</label>
+                <button class="filter-btn filter-btn--active" data-filter="all">Alles</button>
+                <button class="filter-btn" data-filter="ERROR">Fouten</button>
+                <button class="filter-btn" data-filter="WARNING">Waarsch.</button>
+                <button class="filter-btn" data-filter="INFO">Info</button>
+            </div>
+        </section>
+
+        <!-- ═══ Bevindingen lijst ═══ -->
+        <section id="findings-section" class="findings-section" hidden>
+            <div id="findings-list" class="findings-list" role="list">
+                <!-- Dynamisch gevuld door taskpane.ts -->
+            </div>
+        </section>
+
+        <!-- ═══ Lege state ═══ -->
+        <section id="empty-state" class="empty-state">
+            <div class="empty-state__icon" aria-hidden="true">📄</div>
+            <p class="empty-state__text">
+                Klik op <strong>"Document controleren"</strong> om uw document
+                te laten toetsen op WCAG-toegankelijkheidsrichtlijnen.
+            </p>
+            <p class="empty-state__sub">
+                Bevindingen worden als comments in uw document geplaatst
+                én hier in een overzicht getoond.
+            </p>
+        </section>
+
+        <!-- ═══ Foutmelding ═══ -->
+        <section id="error-section" class="error-section" hidden>
+            <div class="error-box">
+                <span class="error-box__icon" aria-hidden="true">⚠️</span>
+                <p id="error-message" class="error-box__text"></p>
+                <button id="btn-retry" class="btn btn--secondary">Opnieuw proberen</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="wcag-footer">
+        <span>WCAG 2.1 AA · EUPL-1.2</span>
+        <span>v1.0.0</span>
+    </footer>
+
+    <script src="taskpane.js"></script>
+</body>
+</html>

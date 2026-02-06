@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data
+    xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    oor:name="Addons"
+    oor:package="org.openoffice.Office">
+
+    <node oor:name="AddonUI">
+
+        <!-- ═══ Hoofdmenu: Extra > WCAG Toegankelijkheid ═══ -->
+        <node oor:name="OfficeMenuBarMerging">
+            <node oor:name="nl.overheid.wcag.WcagChecker" oor:op="replace">
+                <node oor:name="S1" oor:op="replace">
+                    <prop oor:name="MergePoint">
+                        <value>.uno:ToolsMenu\.uno:AutoTextDialog</value>
+                    </prop>
+                    <prop oor:name="MergeCommand">
+                        <value>AddAfter</value>
+                    </prop>
+                    <prop oor:name="MergeFallback">
+                        <value>AddPath</value>
+                    </prop>
+                    <prop oor:name="MergeContext">
+                        <value>com.sun.star.text.TextDocument</value>
+                    </prop>
+                    <node oor:name="MenuItems">
+
+                        <!-- Scheidingslijn -->
+                        <node oor:name="M0" oor:op="replace">
+                            <prop oor:name="URL">
+                                <value>private:separator</value>
+                            </prop>
+                        </node>
+
+                        <!-- Submenu: WCAG Toegankelijkheid -->
+                        <node oor:name="M1" oor:op="replace">
+                            <prop oor:name="Title" oor:type="xs:string">
+                                <value xml:lang="nl">WCAG Toegankelijkheid</value>
+                                <value xml:lang="en">WCAG Accessibility</value>
+                            </prop>
+                            <prop oor:name="URL">
+                                <value/>
+                            </prop>
+                            <node oor:name="Submenu">
+
+                                <!-- Document controleren -->
+                                <node oor:name="M1_1" oor:op="replace">
+                                    <prop oor:name="URL">
+                                        <value>service:nl.overheid.wcag.WcagChecker?check</value>
+                                    </prop>
+                                    <prop oor:name="Title" oor:type="xs:string">
+                                        <value xml:lang="nl">Document controleren</value>
+                                        <value xml:lang="en">Check Document</value>
+                                    </prop>
+                                </node>
+
+                                <!-- Annotaties wissen -->
+                                <node oor:name="M1_2" oor:op="replace">
+                                    <prop oor:name="URL">
+                                        <value>service:nl.overheid.wcag.WcagChecker?clear</value>
+                                    </prop>
+                                    <prop oor:name="Title" oor:type="xs:string">
+                                        <value xml:lang="nl">WCAG-annotaties wissen</value>
+                                        <value xml:lang="en">Clear WCAG Annotations</value>
+                                    </prop>
+                                </node>
+
+                                <!-- Scheidingslijn -->
+                                <node oor:name="M1_3" oor:op="replace">
+                                    <prop oor:name="URL">
+                                        <value>private:separator</value>
+                                    </prop>
+                                </node>
+
+                                <!-- Verbinding testen -->
+                                <node oor:name="M1_4" oor:op="replace">
+                                    <prop oor:name="URL">
+                                        <value>service:nl.overheid.wcag.WcagChecker?connection</value>
+                                    </prop>
+                                    <prop oor:name="Title" oor:type="xs:string">
+                                        <value xml:lang="nl">Verbinding testen</value>
+                                        <value xml:lang="en">Test Connection</value>
+                                    </prop>
+                                </node>
+
+                                <!-- Instellingen -->
+                                <node oor:name="M1_5" oor:op="replace">
+                                    <prop oor:name="URL">
+                                        <value>service:nl.overheid.wcag.WcagChecker?settings</value>
+                                    </prop>
+                                    <prop oor:name="Title" oor:type="xs:string">
+                                        <value xml:lang="nl">Instellingen...</value>
+                                        <value xml:lang="en">Settings...</value>
+                                    </prop>
+                                </node>
+
+                            </node>
+                        </node>
+
+                    </node>
+                </node>
+            </node>
+        </node>
+
+        <!-- ═══ Toolbar ═══ -->
+        <node oor:name="OfficeToolBar">
+            <node oor:name="nl.overheid.wcag.WcagChecker.toolbar" oor:op="replace">
+
+                <!-- Knop: Document controleren -->
+                <node oor:name="T1" oor:op="replace">
+                    <prop oor:name="URL">
+                        <value>service:nl.overheid.wcag.WcagChecker?check</value>
+                    </prop>
+                    <prop oor:name="Title" oor:type="xs:string">
+                        <value xml:lang="nl">WCAG Controle</value>
+                        <value xml:lang="en">WCAG Check</value>
+                    </prop>
+                    <prop oor:name="Target">
+                        <value>_self</value>
+                    </prop>
+                    <prop oor:name="Context">
+                        <value>com.sun.star.text.TextDocument</value>
+                    </prop>
+                </node>
+
+                <!-- Knop: Annotaties wissen -->
+                <node oor:name="T2" oor:op="replace">
+                    <prop oor:name="URL">
+                        <value>service:nl.overheid.wcag.WcagChecker?clear</value>
+                    </prop>
+                    <prop oor:name="Title" oor:type="xs:string">
+                        <value xml:lang="nl">WCAG Wissen</value>
+                        <value xml:lang="en">WCAG Clear</value>
+                    </prop>
+                    <prop oor:name="Target">
+                        <value>_self</value>
+                    </prop>
+                    <prop oor:name="Context">
+                        <value>com.sun.star.text.TextDocument</value>
+                    </prop>
+                </node>
+
+            </node>
+        </node>
+
+    </node>
+
+</oor:component-data>
