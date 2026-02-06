@@ -6,21 +6,21 @@ import org.apache.poi.xslf.usermodel.XMLSlideShow;
 import java.util.List;
 
 /**
- * Interface voor toegankelijkheidschecks op presentaties (.pptx).
+ * Interface for accessibility checks on presentations (.pptx).
  */
 public interface PresentationCheck {
 
-    /** Unieke identifier voor deze check. */
+    /** Unique identifier for this check. */
     String getCheckId();
 
-    /** Mensleesbare naam van de check. */
+    /** Human-readable display name. */
     String getDisplayName();
 
     /**
-     * Voert de check uit op de presentatie.
+     * Execute the check on the presentation.
      *
-     * @param slideShow de te controleren presentatie
-     * @return lijst van bevindingen (kan leeg zijn)
+     * @param slideShow the presentation to check
+     * @return list of findings (may be empty)
      */
     List<AccessibilityFinding> check(XMLSlideShow slideShow);
 }

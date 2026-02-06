@@ -6,21 +6,21 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import java.util.List;
 
 /**
- * Interface voor toegankelijkheidschecks op spreadsheets (.xlsx).
+ * Interface for accessibility checks on spreadsheets (.xlsx).
  */
 public interface SpreadsheetCheck {
 
-    /** Unieke identifier voor deze check. */
+    /** Unique identifier for this check. */
     String getCheckId();
 
-    /** Mensleesbare naam van de check. */
+    /** Human-readable display name. */
     String getDisplayName();
 
     /**
-     * Voert de check uit op het werkboek.
+     * Execute the check on the workbook.
      *
-     * @param workbook het te controleren werkboek
-     * @return lijst van bevindingen (kan leeg zijn)
+     * @param workbook the workbook to check
+     * @return list of findings (may be empty)
      */
     List<AccessibilityFinding> check(XSSFWorkbook workbook);
 }

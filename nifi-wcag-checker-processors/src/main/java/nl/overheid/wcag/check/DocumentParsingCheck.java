@@ -7,11 +7,11 @@ import org.apache.poi.xwpf.usermodel.*;
 import java.util.*;
 
 /**
- * WCAG 4.1.1 (Niveau A): Parsing.
- * Controleert op structurele problemen:
- * - Dubbele bladwijzers
- * - Lege-alinea-stortvloed (witruimte met enters)
- * - Geneste tabellen
+ * WCAG 4.1.1 (Level A): Parsing.
+ * Checks for structural issues:
+ * - Duplicate bookmarks
+ * - Excessive empty paragraphs (whitespace via Enter)
+ * - Nested tables
  */
 public class DocumentParsingCheck implements AccessibilityCheck {
 
@@ -82,7 +82,7 @@ public class DocumentParsingCheck implements AccessibilityCheck {
                         findings.add(AccessibilityFinding.builder(getCheckId())
                                 .error()
                                 .wcag("4.1.1", "A")
-                                .message("Geneste tabel gedetecteerd. Geneste tabellen "
+                                .message("Geneste tabel gedetecteerd. Nested tables "
                                         + "zijn zeer problematisch voor schermlezers.")
                                 .suggestion("Splits de geneste tabel op in afzonderlijke "
                                         + "tabellen of herstructureer de gegevens.")

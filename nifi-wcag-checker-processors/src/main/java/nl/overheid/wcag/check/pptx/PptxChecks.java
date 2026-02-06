@@ -9,7 +9,7 @@ import org.apache.poi.xslf.usermodel.*;
 import java.util.*;
 
 /**
- * Configureerbare metadata-check voor presentaties.
+ * Configurable metadata check for presentations.
  */
 class PptxMetadataCheckImpl implements PresentationCheck {
 
@@ -113,7 +113,7 @@ class PptxDocumentLanguageCheckImpl implements PresentationCheck {
 // ============================================================================
 
 /**
- * Controleert of elke dia een titel heeft en detecteert duplicaten.
+ * Checks if every slide has a title and detects duplicates.
  */
 class PptxSlideTitleCheckImpl implements PresentationCheck {
     @Override public String getCheckId() { return "PPTX_SLIDE_TITLE_CHECK"; }
@@ -142,7 +142,7 @@ class PptxSlideTitleCheckImpl implements PresentationCheck {
             }
         }
 
-        // Detecteer duplicaten
+        // Detect duplicates
         titleCounts.entrySet().stream()
                 .filter(e -> e.getValue() > 1)
                 .forEach(e -> findings.add(AccessibilityFinding.builder(getCheckId())
@@ -176,7 +176,7 @@ class PptxSlideTitleCheckImpl implements PresentationCheck {
 // ============================================================================
 
 /**
- * Controleert alt-tekst op alle shapes in de presentatie.
+ * Checks alt text on all shapes in the presentation.
  */
 class PptxAltTextCheckImpl implements PresentationCheck {
     @Override public String getCheckId() { return "PPTX_ALT_TEXT_CHECK"; }
@@ -232,7 +232,7 @@ class PptxAltTextCheckImpl implements PresentationCheck {
 // ============================================================================
 
 /**
- * Controleert de leesvolgorde van shapes per dia.
+ * Checks the reading order of shapes per slide.
  */
 class PptxReadingOrderCheckImpl implements PresentationCheck {
     @Override public String getCheckId() { return "PPTX_READING_ORDER_CHECK"; }
@@ -249,7 +249,7 @@ class PptxReadingOrderCheckImpl implements PresentationCheck {
             List<XSLFShape> shapes = slide.getShapes();
 
             if (shapes.size() > 1) {
-                // Vergelijk visuele positie (y, dan x) met XML-volgorde
+                // Compare visual position (y, dan x) met XML-volgorde
                 List<double[]> positions = new ArrayList<>();
                 for (XSLFShape shape : shapes) {
                     java.awt.geom.Rectangle2D anchor = shape.getAnchor();
@@ -258,7 +258,7 @@ class PptxReadingOrderCheckImpl implements PresentationCheck {
                     }
                 }
 
-                // Detecteer of de XML-volgorde sterk afwijkt van de visuele volgorde
+                // Detect if XML order deviates significantly van de visuele volgorde
                 if (positions.size() > 2) {
                     boolean isOrdered = true;
                     for (int j = 1; j < positions.size(); j++) {
@@ -288,7 +288,7 @@ class PptxReadingOrderCheckImpl implements PresentationCheck {
 // ============================================================================
 
 /**
- * Controleert kleurcontrast in tekst-shapes.
+ * Checks color contrast in text shapes.
  */
 class PptxColorContrastCheckImpl implements PresentationCheck {
     @Override public String getCheckId() { return "PPTX_COLOR_CONTRAST_CHECK"; }
@@ -309,7 +309,7 @@ class PptxColorContrastCheckImpl implements PresentationCheck {
                     for (XSLFTextParagraph paragraph : textShape.getTextParagraphs()) {
                         for (XSLFTextRun run : paragraph.getTextRuns()) {
                             java.awt.Color fontColor = run.getFontColor();
-                            // Lichte kleuren op standaard (witte) achtergrond detecteren
+                            // Detect light colors on default (white) background
                             if (fontColor != null && isLowContrast(fontColor)) {
                                 findings.add(AccessibilityFinding.builder(getCheckId())
                                         .warning().wcag("1.4.3", "AA")
@@ -333,10 +333,10 @@ class PptxColorContrastCheckImpl implements PresentationCheck {
     }
 
     private boolean isLowContrast(java.awt.Color color) {
-        // Relatieve luminantie berekening (vereenvoudigd)
+        // Relative luminance calculation (simplified)
         double luminance = (0.299 * color.getRed() + 0.587 * color.getGreen()
                 + 0.114 * color.getBlue()) / 255.0;
-        // Lichte tekst op veronderstelde witte achtergrond
+        // Light text on assumed white background
         return luminance > 0.75;
     }
 }
@@ -344,7 +344,7 @@ class PptxColorContrastCheckImpl implements PresentationCheck {
 // ============================================================================
 
 /**
- * Controleert tabellen in presentaties.
+ * Checks tables in presentations.
  */
 class PptxTableCheckImpl implements PresentationCheck {
     @Override public String getCheckId() { return "PPTX_TABLE_CHECK"; }
@@ -363,7 +363,7 @@ class PptxTableCheckImpl implements PresentationCheck {
                 if (shape instanceof XSLFTable) {
                     XSLFTable table = (XSLFTable) shape;
 
-                    // Controleer complexiteit
+                    // Check complexity
                     if (table.getNumberOfRows() > 6 || table.getNumberOfColumns() > 6) {
                         findings.add(AccessibilityFinding.builder(getCheckId())
                                 .warning().wcag("1.3.1", "A")
@@ -378,7 +378,7 @@ class PptxTableCheckImpl implements PresentationCheck {
                                         shape.getShapeName(), "Tabel")).build());
                     }
 
-                    // Lege cellen detecteren
+                    // Detect empty cells
                     int emptyCells = 0;
                     for (int r = 0; r < table.getNumberOfRows(); r++) {
                         for (int c = 0; c < table.getNumberOfColumns(); c++) {
@@ -410,7 +410,7 @@ class PptxTableCheckImpl implements PresentationCheck {
 // ============================================================================
 
 /**
- * Controleert hyperlinkteksten in presentaties.
+ * Checks hyperlink texts in presentations.
  */
 class PptxLinkTextCheckImpl implements PresentationCheck {
 

@@ -10,8 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * WCAG 1.1.1 (Niveau A): Niet-tekstuele content.
- * Controleert of alle afbeeldingen een alternatieve tekst hebben.
+ * WCAG 1.1.1 (Level A): Non-text Content.
+ * Checks if all images have alternative text.
  */
 public class AltTextCheck implements AccessibilityCheck {
 

@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * WCAG 3.1.1 (Niveau A): Taal van de pagina.
- * Controleert of de documenttaal is ingesteld.
+ * WCAG 3.1.1 (Level A): Language of Page.
+ * Checks if the document language is set.
  */
 public class DocumentLanguageCheck implements AccessibilityCheck {
 

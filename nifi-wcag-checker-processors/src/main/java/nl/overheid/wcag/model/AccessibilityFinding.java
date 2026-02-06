@@ -3,7 +3,7 @@ package nl.overheid.wcag.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 /**
- * Een individuele toegankelijkheidsbevinding, inclusief locatie-informatie.
+ * An individual accessibility finding, including location information.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AccessibilityFinding {
@@ -43,7 +43,7 @@ public class AccessibilityFinding {
     public ElementLocation getLocation() { return location; }
 
     /**
-     * Formatteert de bevinding als annotatie-tekst voor in een Word-comment.
+     * Formats the finding as annotation text for a Word comment.
      */
     public String toAnnotationText() {
         StringBuilder sb = new StringBuilder();

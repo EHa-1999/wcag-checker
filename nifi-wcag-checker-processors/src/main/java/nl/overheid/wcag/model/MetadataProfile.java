@@ -1,9 +1,9 @@
 package nl.overheid.wcag.model;
 
 /**
- * Metadataprofielen voor documentcontrole.
+ * Metadata profiles for document checking.
  *
- * <p>Bepaalt welke metadata-velden worden gecontroleerd:
+ * <p>Determines which metadata fields are checked:
  * <ul>
  *   <li><b>WCAG</b> — Alleen titel en taal (WCAG 2.4.2 en 3.1.1)</li>
  *   <li><b>MDTO_BASIS</b> — WCAG + auteur, onderwerp, trefwoorden</li>
@@ -15,19 +15,19 @@ package nl.overheid.wcag.model;
 public enum MetadataProfile {
 
     /**
-     * Alleen WCAG-verplichte velden: titel en taal.
+     * Only WCAG-required fields: title and language.
      */
     WCAG("WCAG 2.1 AA", "Alleen titel en taal"),
 
     /**
-     * WCAG + basisvelden voor informatiehuishouding:
-     * auteur, onderwerp, trefwoorden.
+     * WCAG + basic fields for information management:
+     * author, subject, keywords.
      */
     MDTO_BASIS("MDTO Basis", "WCAG + auteur, onderwerp, trefwoorden"),
 
     /**
-     * Volledig profiel inclusief categorie, opmerkingen,
-     * aanmaakdatum, wijzigingsdatum, status.
+     * Full profile including category, comments,
+     * creation date, modification date, status.
      */
     MDTO_UITGEBREID("MDTO Uitgebreid", "Alle metadata-velden");
 
@@ -43,8 +43,8 @@ public enum MetadataProfile {
     public String getDescription() { return description; }
 
     /**
-     * Parse een profiel uit een string (case-insensitive).
-     * Valt terug op WCAG als het niet herkend wordt.
+     * Parse a profile from a string (case-insensitive).
+     * Falls back to WCAG if not recognized.
      */
     public static MetadataProfile fromString(String value) {
         if (value == null || value.trim().isEmpty()) {

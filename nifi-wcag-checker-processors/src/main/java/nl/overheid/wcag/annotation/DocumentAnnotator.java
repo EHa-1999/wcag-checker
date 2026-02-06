@@ -12,7 +12,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * Schrijft WCAG-bevindingen als Word-annotaties (comments) in het document.
+ * Writes WCAG findings as Word annotations (comments) into the document.
  *
  * Elke bevinding met een locatie op paragraph- of table-niveau wordt
  * als comment aan de juiste paragraaf gekoppeld. Document-niveau bevindingen
@@ -30,27 +30,27 @@ public class DocumentAnnotator {
     private static final String AUTHOR_INITIALS = "WCAG";
 
     /**
-     * Voegt bevindingen als comments toe aan het document.
+     * Adds findings as comments to the document.
      *
-     * @param inputStream    het originele document
-     * @param report         het rapport met bevindingen
-     * @param outputStream   de output met annotaties
-     * @throws IOException bij lees/schrijffouten
+     * @param inputStream    the original document
+     * @param report         the report with findings
+     * @param outputStream   the output with annotations
+     * @throws IOException on read/write errors
      */
     public void annotate(InputStream inputStream, AccessibilityReport report,
                           OutputStream outputStream) throws IOException {
 
         try (XWPFDocument document = new XWPFDocument(inputStream)) {
 
-            // Maak de comments-container als die niet bestaat
+            // Create the comments container if it doesn't exist
             XWPFComments comments = document.createComments();
 
-            // Sorteer bevindingen per paragraaf-index zodat we ze gegroepeerd
+            // Sort findings by paragraph index zodat we ze gegroepeerd
             // kunnen verwerken
             Map<Integer, List<AccessibilityFinding>> findingsByParagraph =
                     groupFindingsByParagraph(report);
 
-            // Document-niveau bevindingen naar de eerste paragraaf
+            // Document-level findings go to the first paragraph
             List<AccessibilityFinding> docFindings = report.getDocumentLevelFindings();
             if (!docFindings.isEmpty() && !document.getParagraphs().isEmpty()) {
                 findingsByParagraph
@@ -58,7 +58,7 @@ public class DocumentAnnotator {
                         .addAll(0, docFindings); // Voeg toe aan het begin
             }
 
-            // Nu comments plaatsen
+            // Now place comments
             BigInteger commentId = BigInteger.ZERO;
             List<XWPFParagraph> paragraphs = document.getParagraphs();
 
@@ -71,8 +71,8 @@ public class DocumentAnnotator {
                 XWPFParagraph targetParagraph = paragraphs.get(paraIdx);
                 List<AccessibilityFinding> paraFindings = entry.getValue();
 
-                // Combineer meerdere bevindingen voor dezelfde paragraaf in één comment
-                // als er meer dan 3 zijn, anders individuele comments
+                // Combine multiple findings for the same paragraph in één comment
+                // if more than 3, otherwise individual comments
                 if (paraFindings.size() > 3) {
                     String combinedText = buildCombinedAnnotation(paraFindings);
                     addComment(document, comments, targetParagraph, commentId, combinedText);
@@ -86,7 +86,7 @@ public class DocumentAnnotator {
                 }
             }
 
-            // Voeg een samenvattingscomment toe aan het begin van het document
+            // Add a summary comment at the beginning of the document
             if (!report.getFindings().isEmpty() && !paragraphs.isEmpty()) {
                 String summaryText = buildSummaryAnnotation(report);
                 addComment(document, comments, paragraphs.get(0), commentId, summaryText);
@@ -97,24 +97,24 @@ public class DocumentAnnotator {
     }
 
     /**
-     * Voegt een comment toe aan een specifieke paragraaf via de low-level XML API.
+     * Adds a comment to a specific paragraph via the low-level XML API.
      */
     private void addComment(XWPFDocument document, XWPFComments commentsContainer,
                              XWPFParagraph paragraph, BigInteger commentId,
                              String commentText) {
 
-        // 1. Maak het comment-object in de comments part
+        // 1. Create the comment object in the comments part
         XWPFComment comment = commentsContainer.createComment(commentId);
         CTComment ctComment = comment.getCtComment();
         ctComment.setAuthor(AUTHOR);
         ctComment.setInitials(AUTHOR_INITIALS);
         ctComment.setDate(java.util.Calendar.getInstance());
 
-        // Voeg de tekst toe als paragraaf in het comment
+        // Add the text as a paragraph in the comment
         CTP commentParagraph = ctComment.addNewP();
         CTR commentRun = commentParagraph.addNewR();
 
-        // Split op newlines voor opmaak
+        // Split on newlines for formatting
         String[] lines = commentText.split("\n");
         for (int i = 0; i < lines.length; i++) {
             if (i > 0) {
@@ -126,25 +126,25 @@ public class DocumentAnnotator {
                     .forString("preserve"));
         }
 
-        // 2. Voeg commentRangeStart en commentRangeEnd toe aan de paragraaf
+        // 2. Add commentRangeStart and commentRangeEnd to the paragraph
         CTP ctp = paragraph.getCTP();
 
-        // CommentRangeStart aan het begin
+        // CommentRangeStart at the beginning
         CTMarkupRange rangeStart = ctp.addNewCommentRangeStart();
         rangeStart.setId(commentId);
 
-        // CommentRangeEnd aan het einde
+        // CommentRangeEnd at the end
         CTMarkupRange rangeEnd = ctp.addNewCommentRangeEnd();
         rangeEnd.setId(commentId);
 
-        // CommentReference in een run (nodig om het comment zichtbaar te maken)
+        // CommentReference in a run (required to make the comment visible)
         CTR refRun = ctp.addNewR();
         CTMarkup commentRef = refRun.addNewCommentReference();
         commentRef.setId(commentId);
     }
 
     /**
-     * Groepeert bevindingen per paragraaf-index.
+     * Groups findings by paragraph index.
      */
     private Map<Integer, List<AccessibilityFinding>> groupFindingsByParagraph(
             AccessibilityReport report) {
@@ -162,8 +162,8 @@ public class DocumentAnnotator {
                     break;
                 case TABLE:
                 case TABLE_CELL:
-                    // Voor tabellen: zoek de paragraaf vlak voor de tabel
-                    // (of de body element index als fallback)
+                    // For tables: find the paragraph just before the table
+                    // (or the body element index as fallback)
                     paraIdx = loc.getBodyElementIndex() != null
                             ? loc.getBodyElementIndex() : -1;
                     break;
@@ -180,7 +180,7 @@ public class DocumentAnnotator {
     }
 
     /**
-     * Bouwt een gecombineerde annotatie voor meerdere bevindingen op dezelfde locatie.
+     * Builds a combined annotation for multiple findings at the same location.
      */
     private String buildCombinedAnnotation(List<AccessibilityFinding> findings) {
         StringBuilder sb = new StringBuilder();
@@ -202,7 +202,7 @@ public class DocumentAnnotator {
     }
 
     /**
-     * Bouwt een samenvatting-annotatie voor bovenaan het document.
+     * Builds a summary annotation for the top of the document.
      */
     private String buildSummaryAnnotation(AccessibilityReport report) {
         report.buildSummary();

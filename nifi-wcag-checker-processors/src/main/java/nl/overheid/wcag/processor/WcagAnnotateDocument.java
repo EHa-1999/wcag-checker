@@ -16,17 +16,17 @@ import java.io.*;
 import java.util.*;
 
 /**
- * NiFi processor die WCAG-bevindingen als annotaties (Word-comments)
- * in het document plaatst.
+ * NiFi processor that inserts WCAG findings as annotations (Word comments)
+ * into the document.
  *
- * Deze processor combineert de check- en annotatie-stap:
- * 1. Controleert het document op WCAG-criteria
- * 2. Voegt bevindingen als comments toe aan het document
- * 3. Stuurt het geannoteerde document door
+ * This processor combines the check and annotation steps:
+ * 1. Checks the document against WCAG criteria
+ * 2. Adds findings as comments to the document
+ * 3. Forwards the annotated document
  *
- * Ideaal voor de Word-plugin use case: het document komt binnen,
- * wordt gecontroleerd, en gaat terug met annotaties die direct
- * zichtbaar zijn in Word.
+ * Ideal for the Word plugin use case: the document comes in,
+ * gets checked, and goes back with annotations that are directly
+ * visible in Word.
  */
 @Tags({"wcag", "accessibility", "annotate", "comment", "docx"})
 @CapabilityDescription("Controleert een .docx-document op WCAG-toegankelijkheid "
@@ -35,17 +35,17 @@ public class WcagAnnotateDocument extends AbstractProcessor {
 
     public static final Relationship REL_ANNOTATED = new Relationship.Builder()
             .name("annotated")
-            .description("Het geannoteerde document met WCAG-bevindingen als comments")
+            .description("The annotated document with WCAG findings as comments")
             .build();
 
     public static final Relationship REL_REPORT = new Relationship.Builder()
             .name("report")
-            .description("JSON-rapport met alle bevindingen")
+            .description("JSON report with all findings")
             .build();
 
     public static final Relationship REL_FAILURE = new Relationship.Builder()
             .name("failure")
-            .description("Documenten die niet verwerkt konden worden")
+            .description("Documents that could not be processed")
             .build();
 
     private List<AccessibilityCheck> checks;
@@ -97,14 +97,14 @@ public class WcagAnnotateDocument extends AbstractProcessor {
             String documentId = flowFile.getAttribute("source.document.id");
             String callbackUrl = flowFile.getAttribute("callback.url");
 
-            // Stap 1: Lees document en voer checks uit
+            // Step 1: Read document and run checks
             AccessibilityReport report = new AccessibilityReport();
             report.setSourceApplication(sourceApp);
             report.setDocumentId(documentId);
             report.setCallbackUrl(callbackUrl);
 
-            // We moeten het document twee keer lezen: voor checks en voor annotatie
-            // Sla het op in een buffer
+            // We need to read the document twice: for checks and for annotation
+            // Store it in a buffer
             byte[] documentBytes;
             try (InputStream in = session.read(flowFile);
                  ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
@@ -112,7 +112,7 @@ public class WcagAnnotateDocument extends AbstractProcessor {
                 documentBytes = baos.toByteArray();
             }
 
-            // Voer checks uit
+            // Run checks
             try (XWPFDocument document =
                          new XWPFDocument(new ByteArrayInputStream(documentBytes))) {
                 DocumentContext docCtx = new DocumentContext(document);
@@ -123,7 +123,7 @@ public class WcagAnnotateDocument extends AbstractProcessor {
 
             report.buildSummary();
 
-            // Stap 2: Annoteer het document
+            // Step 2: Annotate the document
             FlowFile annotatedFlowFile = session.create(flowFile);
             annotatedFlowFile = session.write(annotatedFlowFile, out -> {
                 try (InputStream docIn = new ByteArrayInputStream(documentBytes)) {
@@ -131,7 +131,7 @@ public class WcagAnnotateDocument extends AbstractProcessor {
                 }
             });
 
-            // Attributen op het geannoteerde document
+            // Attributes on the annotated document
             Map<String, String> attrs = new HashMap<>();
             attrs.put("wcag.total.findings",
                     String.valueOf(report.getSummary().getTotalFindings()));
@@ -149,7 +149,7 @@ public class WcagAnnotateDocument extends AbstractProcessor {
             annotatedFlowFile = session.putAllAttributes(annotatedFlowFile, attrs);
             session.transfer(annotatedFlowFile, REL_ANNOTATED);
 
-            // Stap 3: JSON-rapport
+            // Step 3: JSON report
             FlowFile reportFlowFile = session.create(flowFile);
             reportFlowFile = session.write(reportFlowFile, out -> {
                 out.write(report.toJson().getBytes("UTF-8"));
@@ -158,7 +158,7 @@ public class WcagAnnotateDocument extends AbstractProcessor {
                     "mime.type", "application/json");
             session.transfer(reportFlowFile, REL_REPORT);
 
-            // Verwijder het origineel (vervangen door geannoteerde versie)
+            // Remove the original (replaced by annotated version)
             session.remove(flowFile);
 
         } catch (Exception e) {

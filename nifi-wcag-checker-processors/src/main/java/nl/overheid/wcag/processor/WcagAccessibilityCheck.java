@@ -34,7 +34,7 @@ public class WcagAccessibilityCheck extends AbstractProcessor {
     public static final PropertyDescriptor METADATA_PROFILE = new PropertyDescriptor.Builder()
             .name("metadata-profile")
             .displayName("Metadataprofiel")
-            .description("Bepaalt welke metadata-velden worden gecontroleerd.")
+            .description("Determines which metadata fields are checked.")
             .allowableValues(PROFILE_WCAG, PROFILE_MDTO_BASIS, PROFILE_MDTO_UITGEBREID)
             .defaultValue(PROFILE_WCAG.getValue())
             .required(true)
@@ -44,22 +44,22 @@ public class WcagAccessibilityCheck extends AbstractProcessor {
 
     public static final Relationship REL_REPORT = new Relationship.Builder()
             .name("report")
-            .description("JSON-rapport met alle bevindingen")
+            .description("JSON report with all findings")
             .build();
 
     public static final Relationship REL_ORIGINAL = new Relationship.Builder()
             .name("original")
-            .description("Het originele document (ongewijzigd doorgestuurd)")
+            .description("The original document (forwarded unchanged)")
             .build();
 
     public static final Relationship REL_FAILURE = new Relationship.Builder()
             .name("failure")
-            .description("Documenten die niet gecontroleerd konden worden")
+            .description("Documents that could not be checked")
             .build();
 
     public static final Relationship REL_UNSUPPORTED = new Relationship.Builder()
             .name("unsupported")
-            .description("Bestanden met een niet-ondersteund formaat")
+            .description("Files with an unsupported format")
             .build();
 
     private volatile CheckRunner checkRunner;
@@ -95,7 +95,7 @@ public class WcagAccessibilityCheck extends AbstractProcessor {
         String filename = flowFile.getAttribute("filename");
         if (filename == null) filename = "onbekend.docx";
 
-        // Check of bestandstype ondersteund is
+        // Check if file type is supported
         if (!DocumentType.isSupported(filename)) {
             getLogger().warn("Niet-ondersteund bestandstype: {}", filename);
             flowFile = session.putAttribute(flowFile, "wcag.status", "UNSUPPORTED");
@@ -125,12 +125,12 @@ public class WcagAccessibilityCheck extends AbstractProcessor {
             report.setDocumentId(documentId);
             report.setCallbackUrl(callbackUrl);
 
-            // Schrijf JSON-rapport als nieuw FlowFile
+            // Write JSON report as new FlowFile
             FlowFile reportFlowFile = session.create(flowFile);
             reportFlowFile = session.write(reportFlowFile, out ->
                     out.write(report.toJson().getBytes(StandardCharsets.UTF_8)));
 
-            // Zet attributen
+            // Set attributes
             Map<String, String> attrs = new HashMap<>();
             attrs.put("wcag.total.findings", String.valueOf(report.getSummary().getTotalFindings()));
             attrs.put("wcag.errors", String.valueOf(report.getSummary().getErrors()));

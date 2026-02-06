@@ -5,9 +5,9 @@ import org.apache.poi.xwpf.usermodel.*;
 import java.util.*;
 
 /**
- * Pre-computed context met indices voor het document.
- * Maakt het mogelijk om snel paragraph-index, table-index en
- * body-element-index op te zoeken voor locatie-informatie.
+ * Pre-computed context with indices for the document.
+ * Enables fast lookup of paragraph index, table index, and
+ * body element index for location information.
  */
 public class DocumentContext {
 
@@ -16,7 +16,7 @@ public class DocumentContext {
     // Body element index lookup
     private final Map<IBodyElement, Integer> bodyElementIndexMap = new IdentityHashMap<>();
 
-    // Paragraph index (over alle paragraphs, niet body elements)
+    // Paragraph index (across all paragraphs, not body elements)
     private final Map<XWPFParagraph, Integer> paragraphIndexMap = new IdentityHashMap<>();
 
     // Table index

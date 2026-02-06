@@ -10,7 +10,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * Volledig toegankelijkheidsrapport voor een document.
+ * Complete accessibility report for a document.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AccessibilityReport {
@@ -82,8 +82,8 @@ public class AccessibilityReport {
     public List<AccessibilityFinding> getFindings() { return Collections.unmodifiableList(findings); }
 
     /**
-     * Retourneert alleen bevindingen die een locatie op paragraph-niveau hebben,
-     * geschikt voor het plaatsen van annotaties.
+     * Returns only findings that have a paragraph-level location,
+     * suitable for placing annotations.
      */
     public List<AccessibilityFinding> getAnnotatableFindings() {
         return findings.stream()
@@ -94,7 +94,7 @@ public class AccessibilityReport {
     }
 
     /**
-     * Retourneert document-niveau bevindingen (geen specifieke locatie).
+     * Returns document-level findings (no specific location).
      */
     public List<AccessibilityFinding> getDocumentLevelFindings() {
         return findings.stream()

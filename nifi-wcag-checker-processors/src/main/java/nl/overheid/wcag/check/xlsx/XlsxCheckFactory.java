@@ -3,7 +3,7 @@ package nl.overheid.wcag.check.xlsx;
 import nl.overheid.wcag.model.MetadataProfile;
 
 /**
- * Factory voor spreadsheet-checks.
+ * Factory for spreadsheet checks.
  *
  * <p>Gebruik:
  * <pre>

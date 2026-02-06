@@ -11,7 +11,7 @@ import java.util.*;
 import java.util.regex.Pattern;
 
 /**
- * Configureerbare metadata-check voor spreadsheets.
+ * Configurable metadata check for spreadsheets.
  */
 class XlsxMetadataCheckImpl implements SpreadsheetCheck {
 
@@ -53,7 +53,7 @@ class XlsxMetadataCheckImpl implements SpreadsheetCheck {
                     .build());
         }
 
-        // MDTO-velden
+        // MDTO fields
         if (profile != MetadataProfile.WCAG) {
             if (core.getCreator() == null || core.getCreator().trim().isEmpty()) {
                 findings.add(mdtoWarning("Auteur"));
@@ -93,7 +93,7 @@ class XlsxMetadataCheckImpl implements SpreadsheetCheck {
 // ============================================================================
 
 /**
- * Controleert of de documenttitel is ingesteld (standalone WCAG-profiel).
+ * Checks if document title is set (standalone WCAG profile).
  */
 class XlsxDocumentTitleCheckImpl implements SpreadsheetCheck {
 
@@ -119,7 +119,7 @@ class XlsxDocumentTitleCheckImpl implements SpreadsheetCheck {
 // ============================================================================
 
 /**
- * Controleert of de documenttaal is ingesteld.
+ * Checks if the document language is set.
  */
 class XlsxDocumentLanguageCheckImpl implements SpreadsheetCheck {
 
@@ -146,7 +146,7 @@ class XlsxDocumentLanguageCheckImpl implements SpreadsheetCheck {
 // ============================================================================
 
 /**
- * Controleert werkbladnamen op standaardnamen en dubbelingen.
+ * Checks sheet names for default names and duplicates.
  */
 class XlsxSheetNameCheckImpl implements SpreadsheetCheck {
 
@@ -182,7 +182,7 @@ class XlsxSheetNameCheckImpl implements SpreadsheetCheck {
 // ============================================================================
 
 /**
- * Controleert tabelstructuur: formele tabellen, samengevoegde cellen, lege rij-gaps.
+ * Checks table structure: formal tables, merged cells, empty row gaps.
  */
 class XlsxTableStructureCheckImpl implements SpreadsheetCheck {
 
@@ -197,7 +197,7 @@ class XlsxTableStructureCheckImpl implements SpreadsheetCheck {
             XSSFSheet sheet = workbook.getSheetAt(si);
             String sheetName = sheet.getSheetName();
 
-            // Controleer samengevoegde cellen
+            // Check merged cells
             int mergedCount = sheet.getNumMergedRegions();
             if (mergedCount > 0) {
                 findings.add(AccessibilityFinding.builder(getCheckId())
@@ -213,7 +213,7 @@ class XlsxTableStructureCheckImpl implements SpreadsheetCheck {
                         .build());
             }
 
-            // Controleer of er tabellen gedefinieerd zijn
+            // Check if formal tables are defined
             if (sheet.getTables().isEmpty() && sheet.getLastRowNum() > 0) {
                 findings.add(AccessibilityFinding.builder(getCheckId())
                         .info()
@@ -235,7 +235,7 @@ class XlsxTableStructureCheckImpl implements SpreadsheetCheck {
 // ============================================================================
 
 /**
- * Controleert alt-tekst op afbeeldingen en grafieken in spreadsheets.
+ * Checks alt text on images and charts in spreadsheets.
  */
 class XlsxAltTextCheckImpl implements SpreadsheetCheck {
 
@@ -259,12 +259,12 @@ class XlsxAltTextCheckImpl implements SpreadsheetCheck {
                     if (shape.getXmlObject() instanceof org.openxmlformats.schemas.drawingml.x2006.spreadsheetDrawing.CTTwoCellAnchor) {
                         // Complex shape extraction - simplified check
                     }
-                    // Gebruik shape name als proxy; shapes zonder beschrijving
+                    // Use shape name as proxy; shapes zonder beschrijving
                     if (shape instanceof XSSFPicture) {
                         XSSFPicture pic = (XSSFPicture) shape;
                         // POI geeft geen directe alt-text accessor, check via XML
                         String desc = pic.getShapeName();
-                        // Afbeeldingen zonder alt-tekst rapporteren
+                        // Report images without alt text
                         findings.add(AccessibilityFinding.builder(getCheckId())
                                 .warning()
                                 .wcag("1.1.1", "A")
@@ -279,7 +279,7 @@ class XlsxAltTextCheckImpl implements SpreadsheetCheck {
                 }
             }
 
-            // Controleer grafieken
+            // Check charts
             for (XSSFChart chart : sheet.getDrawingPatriarch() != null
                     ? sheet.getDrawingPatriarch().getCharts() : List.<XSSFChart>of()) {
                 String chartTitle = chart.getTitleText() != null
@@ -304,7 +304,7 @@ class XlsxAltTextCheckImpl implements SpreadsheetCheck {
 // ============================================================================
 
 /**
- * Controleert kleurcontrast in cellen.
+ * Checks color contrast in cells.
  */
 class XlsxColorContrastCheckImpl implements SpreadsheetCheck {
 
@@ -313,8 +313,8 @@ class XlsxColorContrastCheckImpl implements SpreadsheetCheck {
 
     @Override
     public List<AccessibilityFinding> check(XSSFWorkbook workbook) {
-        // Kleurcontrast check vereist complexe kleurextractie.
-        // Geeft een informatieve melding bij gebruik van gekleurde achtergronden.
+        // Color contrast check requires complex color extraction.
+        // Reports an informational notice when colored backgrounds are used.
         List<AccessibilityFinding> findings = new ArrayList<>();
 
         for (int si = 0; si < workbook.getNumberOfSheets(); si++) {
@@ -351,7 +351,7 @@ class XlsxColorContrastCheckImpl implements SpreadsheetCheck {
 // ============================================================================
 
 /**
- * Controleert tekstopmaak: fontgrootte en font-wildgroei.
+ * Checks text formatting: font size and font proliferation.
  */
 class XlsxTextSpacingCheckImpl implements SpreadsheetCheck {
 
@@ -410,7 +410,7 @@ class XlsxTextSpacingCheckImpl implements SpreadsheetCheck {
 // ============================================================================
 
 /**
- * Controleert hyperlinkteksten in spreadsheets.
+ * Checks hyperlink texts in spreadsheets.
  */
 class XlsxLinkTextCheckImpl implements SpreadsheetCheck {
 
@@ -439,7 +439,7 @@ class XlsxLinkTextCheckImpl implements SpreadsheetCheck {
                 String text = cell.toString().trim().toLowerCase();
                 String url = link.getAddress();
 
-                // URL als linktekst
+                // URL as link text
                 if (text.startsWith("http://") || text.startsWith("https://")) {
                     findings.add(AccessibilityFinding.builder(getCheckId())
                             .warning()
@@ -452,7 +452,7 @@ class XlsxLinkTextCheckImpl implements SpreadsheetCheck {
                             .build());
                 }
 
-                // Vage linktekst
+                // Vague link text
                 if (VAGUE_TEXTS.contains(text)) {
                     findings.add(AccessibilityFinding.builder(getCheckId())
                             .warning()

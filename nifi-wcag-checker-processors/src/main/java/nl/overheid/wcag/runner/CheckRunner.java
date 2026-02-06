@@ -17,11 +17,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Centrale orchestrator voor WCAG-checks op alle documenttypen.
+ * Central orchestrator for WCAG checks across all document types.
  *
- * <p>Selecteert de juiste set checks op basis van het documenttype en voert
- * ze uit. Het metadataprofiel bepaalt welke metadata-velden worden
- * gecontroleerd (WCAG, MDTO_BASIS, MDTO_UITGEBREID).
+ * <p>Selects the appropriate set of checks based on document type and runs
+ * them. The metadata profile determines which metadata fields are
+ * checked (WCAG, MDTO_BASIS, MDTO_UITGEBREID).
  *
  * <p>Gebruik:
  * <pre>
@@ -39,14 +39,14 @@ public class CheckRunner {
     private final List<PresentationCheck> pptxChecks;
 
     /**
-     * Maakt een CheckRunner met standaard WCAG metadataprofiel.
+     * Creates a CheckRunner with the default WCAG metadata profile.
      */
     public CheckRunner() {
         this(MetadataProfile.WCAG);
     }
 
     /**
-     * Maakt een CheckRunner met het opgegeven metadataprofiel.
+     * Creates a CheckRunner with the specified metadata profile.
      */
     public CheckRunner(MetadataProfile metadataProfile) {
         this.metadataProfile = metadataProfile != null ? metadataProfile : MetadataProfile.WCAG;
@@ -60,13 +60,13 @@ public class CheckRunner {
     }
 
     // ========================================================================
-    // Check-lijst opbouw per documenttype
+    // Check list construction per document type
     // ========================================================================
 
     private static List<AccessibilityCheck> buildDocxChecks(MetadataProfile profile) {
         List<AccessibilityCheck> checks = new ArrayList<>();
 
-        // Metadata (profiel-afhankelijk)
+        // Metadata (profile-dependent)
         if (profile == MetadataProfile.WCAG) {
             checks.add(new DocumentTitleCheck());
             checks.add(new DocumentLanguageCheck());
@@ -74,7 +74,7 @@ public class CheckRunner {
             checks.add(new DocumentMetadataCheck(profile));
         }
 
-        // Structuur & inhoud
+        // Structure & content
         checks.add(new AltTextCheck());
         checks.add(new HeadingStructureCheck());
         checks.add(new TableHeaderCheck());
@@ -82,7 +82,7 @@ public class CheckRunner {
         checks.add(new ReadingOrderCheck());
         checks.add(new TableOfContentsCheck());
 
-        // Visueel
+        // Visual
         checks.add(new ColorContrastCheck());
         checks.add(new NonTextContrastCheck());
         checks.add(new UseOfColorCheck());
@@ -90,12 +90,12 @@ public class CheckRunner {
         checks.add(new TextSpacingCheck());
         checks.add(new ImagesOfTextCheck());
 
-        // Interactie
+        // Interaction
         checks.add(new LinkTextCheck());
         checks.add(new FormFieldCheck());
         checks.add(new ConsistentIdentificationCheck());
 
-        // Technisch
+        // Technical
         checks.add(new DocumentParsingCheck());
 
         return checks;
@@ -142,15 +142,15 @@ public class CheckRunner {
     }
 
     // ========================================================================
-    // Documentcontrole
+    // Document checking
     // ========================================================================
 
     /**
-     * Voert WCAG-controle uit op een document.
+     * Performs WCAG check on a document.
      *
-     * @param inputStream de documentinhoud
-     * @param filename    de bestandsnaam (voor type-detectie)
-     * @return het toegankelijkheidsrapport
+     * @param inputStream the document content
+     * @param filename    the filename (for type detection)
+     * @return the accessibility report
      */
     public AccessibilityReport check(InputStream inputStream, String filename) throws IOException {
         DocumentType docType = DocumentType.fromFilename(filename);
@@ -250,7 +250,7 @@ public class CheckRunner {
     }
 
     // ========================================================================
-    // Informatiemethoden
+    // Information methods
     // ========================================================================
 
     public MetadataProfile getMetadataProfile() { return metadataProfile; }

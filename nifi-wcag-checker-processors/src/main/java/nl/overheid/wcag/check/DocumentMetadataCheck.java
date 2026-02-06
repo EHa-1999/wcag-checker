@@ -9,9 +9,9 @@ import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import java.util.*;
 
 /**
- * Controleert documentmetadata op volledigheid.
+ * Checks document metadata for completeness.
  *
- * <p>Ondersteunt drie profielen:
+ * <p>Supports three profiles:
  * <ul>
  *   <li><b>WCAG</b> — Alleen titel en taal (WCAG 2.4.2 en 3.1.1)</li>
  *   <li><b>MDTO_BASIS</b> — WCAG + auteur, onderwerp, trefwoorden</li>
@@ -23,7 +23,7 @@ import java.util.*;
 public class DocumentMetadataCheck implements AccessibilityCheck {
 
     /**
-     * Metadata-velden die gecontroleerd kunnen worden.
+     * Metadata fields that can be checked.
      */
     public enum MetadataField {
         TITLE("Titel", true, "2.4.2", "A"),
@@ -58,7 +58,7 @@ public class DocumentMetadataCheck implements AccessibilityCheck {
         public String getWcagLevel() { return wcagLevel; }
     }
 
-    // Velden per profiel
+    // Fields per profile
     private static final Set<MetadataField> WCAG_FIELDS = EnumSet.of(
             MetadataField.TITLE, MetadataField.LANGUAGE);
 
@@ -90,10 +90,10 @@ public class DocumentMetadataCheck implements AccessibilityCheck {
         List<AccessibilityFinding> findings = new ArrayList<>();
         Set<MetadataField> fieldsToCheck = getFieldsForProfile();
 
-        // Haal waarden op
+        // Extract values
         Map<MetadataField, String> values = extractMetadata(document);
 
-        // Controleer WCAG-verplichte velden (ERROR)
+        // Check WCAG-required fields (ERROR)
         List<MetadataField> missingRequired = new ArrayList<>();
         List<MetadataField> missingOptional = new ArrayList<>();
 
@@ -110,7 +110,7 @@ public class DocumentMetadataCheck implements AccessibilityCheck {
             }
         }
 
-        // WCAG-verplichte velden als ERROR
+        // WCAG-required fields as ERROR
         for (MetadataField field : missingRequired) {
             findings.add(AccessibilityFinding.builder(getCheckId())
                     .error()
@@ -121,7 +121,7 @@ public class DocumentMetadataCheck implements AccessibilityCheck {
                     .build());
         }
 
-        // MDTO-velden als WARNING (per veld voor duidelijkheid)
+        // MDTO fields as WARNING (per field for clarity)
         for (MetadataField field : missingOptional) {
             findings.add(AccessibilityFinding.builder(getCheckId())
                     .warning()
@@ -133,7 +133,7 @@ public class DocumentMetadataCheck implements AccessibilityCheck {
                     .build());
         }
 
-        // Informatieve samenvatting als alles in orde is
+        // Informational summary if all is well
         if (findings.isEmpty() && profile != MetadataProfile.WCAG) {
             int total = fieldsToCheck.size();
             findings.add(AccessibilityFinding.builder(getCheckId())
@@ -162,7 +162,7 @@ public class DocumentMetadataCheck implements AccessibilityCheck {
         POIXMLProperties.ExtendedProperties extended = document.getProperties().getExtendedProperties();
 
         values.put(MetadataField.TITLE, core.getTitle());
-        // Taal: probeer dc:language, fallback naar document settings
+        // Language: try dc:language, fallback to document settings
         String lang = core.getUnderlyingProperties().getLanguageProperty().orElse(null);
         if (lang == null || lang.isEmpty()) {
             try {

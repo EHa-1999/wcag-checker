@@ -1,7 +1,7 @@
 package nl.overheid.wcag.model;
 
 /**
- * Ondersteunde documenttypen voor WCAG-controle.
+ * Supported document types for WCAG checking.
  */
 public enum DocumentType {
 
@@ -21,15 +21,15 @@ public enum DocumentType {
     public String getMimeType() { return mimeType; }
 
     /**
-     * Detecteer documenttype op basis van bestandsnaam.
+     * Detect document type based on filename.
      *
-     * @param filename bestandsnaam met extensie
-     * @return het documenttype
-     * @throws IllegalArgumentException als het type niet ondersteund is
+     * @param filename filename with extension
+     * @return the document type
+     * @throws IllegalArgumentException if the type is not supported
      */
     public static DocumentType fromFilename(String filename) {
         if (filename == null) {
-            throw new IllegalArgumentException("Bestandsnaam is vereist");
+            throw new IllegalArgumentException("Filename is required");
         }
         String lower = filename.toLowerCase().trim();
         if (lower.endsWith(".docx")) return DOCX;
@@ -41,7 +41,7 @@ public enum DocumentType {
     }
 
     /**
-     * Controleer of een bestandsnaam een ondersteund type heeft.
+     * Check if a filename has a supported type.
      */
     public static boolean isSupported(String filename) {
         if (filename == null) return false;

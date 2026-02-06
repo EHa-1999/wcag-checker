@@ -6,28 +6,28 @@ import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import java.util.List;
 
 /**
- * Interface voor alle toegankelijkheidschecks.
- * Elke implementatie controleert een of meer WCAG-criteria
- * en levert bevindingen met locatie-informatie.
+ * Interface for all accessibility checks.
+ * Each implementation validates one or more WCAG criteria
+ * and returns findings with location information.
  */
 public interface AccessibilityCheck {
 
     /**
-     * Unieke identifier voor deze check.
+     * Unique identifier for this check.
      */
     String getCheckId();
 
     /**
-     * Mensleesbare naam van de check.
+     * Human-readable display name.
      */
     String getDisplayName();
 
     /**
-     * Voert de check uit op het document.
+     * Execute the check on the document.
      *
-     * @param document   het te controleren document
-     * @param context    context met paragraph/table indices enz.
-     * @return lijst van bevindingen (kan leeg zijn)
+     * @param document   the document to check
+     * @param context    context with paragraph/table indices etc.
+     * @return list of findings (may be empty)
      */
     List<AccessibilityFinding> check(XWPFDocument document, DocumentContext context);
 }

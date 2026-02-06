@@ -3,9 +3,9 @@ package nl.overheid.wcag.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 /**
- * Locatie-informatie voor een bevinding in het document.
- * Maakt het mogelijk om bevindingen terug te koppelen naar de exacte plek
- * in het brondocument, zodat annotaties en UI-markering mogelijk zijn.
+ * Location information for a finding in the document.
+ * Enables mapping findings back to the exact location
+ * in the source document, enabling annotations and UI highlighting.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ElementLocation {
@@ -48,7 +48,7 @@ public class ElementLocation {
     private String styleId;
     private String styleName;
 
-    // Body element index (universeel, voor volgorde in het document)
+    // Body element index (universal, for ordering within the document)
     private Integer bodyElementIndex;
 
     // Spreadsheet-based location (xlsx)
@@ -211,8 +211,8 @@ public class ElementLocation {
     public String getShapeType() { return shapeType; }
 
     /**
-     * Geeft een mensleesbare locatiebeschrijving terug,
-     * geschikt voor gebruik in annotaties/comments.
+     * Returns a human-readable location description,
+     * suitable for use in annotations/comments.
      */
     public String toDisplayString() {
         switch (type) {

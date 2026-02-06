@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * WCAG 2.4.2 (Niveau A): Paginatitel.
- * Controleert of het document een titel heeft in de eigenschappen.
+ * WCAG 2.4.2 (Level A): Page Titled.
+ * Checks if the document has a title in its properties.
  */
 public class DocumentTitleCheck implements AccessibilityCheck {
 

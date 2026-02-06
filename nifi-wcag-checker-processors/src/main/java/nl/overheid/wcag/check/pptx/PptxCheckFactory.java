@@ -3,7 +3,7 @@ package nl.overheid.wcag.check.pptx;
 import nl.overheid.wcag.model.MetadataProfile;
 
 /**
- * Factory voor presentatie-checks.
+ * Factory for presentation checks.
  */
 public final class PptxCheckFactory {
 
