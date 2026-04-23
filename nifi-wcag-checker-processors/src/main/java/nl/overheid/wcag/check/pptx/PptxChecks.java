@@ -288,7 +288,9 @@ class PptxReadingOrderCheckImpl implements PresentationCheck {
 // ============================================================================
 
 /**
- * Checks color contrast in text shapes.
+ * Checks color contrast in text shapes against the actual slide background.
+ * Uses the WCAG 2.1 relative luminance formula and contrast ratio calculation,
+ * consistent with the docx ColorContrastCheck implementation.
  */
 class PptxColorContrastCheckImpl implements PresentationCheck {
     @Override public String getCheckId() { return "PPTX_COLOR_CONTRAST_CHECK"; }
@@ -302,28 +304,57 @@ class PptxColorContrastCheckImpl implements PresentationCheck {
         for (int i = 0; i < slides.size(); i++) {
             XSLFSlide slide = slides.get(i);
             int slideNum = i + 1;
+            java.awt.Color bgColor = resolveSlideBackground(slide, slideShow);
+            boolean flagged = false;
 
             for (XSLFShape shape : slide.getShapes()) {
+                if (flagged) break;
                 if (shape instanceof XSLFTextShape) {
                     XSLFTextShape textShape = (XSLFTextShape) shape;
+
+                    // Determine effective background: shape fill overrides slide background
+                    java.awt.Color effectiveBg = bgColor;
+                    java.awt.Color shapeFill = textShape.getFillColor();
+                    if (shapeFill != null) {
+                        effectiveBg = shapeFill;
+                    }
+
                     for (XSLFTextParagraph paragraph : textShape.getTextParagraphs()) {
                         for (XSLFTextRun run : paragraph.getTextRuns()) {
                             java.awt.Color fontColor = run.getFontColor();
-                            // Detect light colors on default (white) background
-                            if (fontColor != null && isLowContrast(fontColor)) {
+                            if (fontColor == null) continue;
+
+                            String fgHex = colorToHex(fontColor);
+                            String bgHex = colorToHex(effectiveBg);
+                            double ratio = ColorContrastCheck.calculateContrastRatio(fgHex, bgHex);
+
+                            // Determine if text is "large" (≥18pt or ≥14pt bold)
+                            double fontSize = run.getFontSize();
+                            boolean isBold = run.isBold();
+                            boolean isLargeText = fontSize >= 18.0
+                                    || (fontSize >= 14.0 && isBold);
+                            double requiredRatio = isLargeText ? 3.0 : 4.5;
+
+                            if (ratio < requiredRatio) {
                                 findings.add(AccessibilityFinding.builder(getCheckId())
                                         .warning().wcag("1.4.3", "AA")
-                                        .message("Tekst in '" + shape.getShapeName()
-                                                + "' op dia " + slideNum
-                                                + " heeft mogelijk onvoldoende contrast.")
-                                        .suggestion("Zorg voor een contrastverhouding van "
-                                                + "minimaal 4.5:1 voor normale tekst "
-                                                + "en 3:1 voor grote tekst.")
+                                        .message(String.format(
+                                                "Onvoldoende kleurcontrast op dia %d in '%s': "
+                                                        + "tekst #%s op achtergrond #%s "
+                                                        + "(ratio %.1f:1, vereist %.1f:1 voor %s tekst).",
+                                                slideNum, shape.getShapeName(),
+                                                fgHex, bgHex, ratio, requiredRatio,
+                                                isLargeText ? "grote" : "normale"))
+                                        .suggestion("Gebruik een tekstkleur met minimaal "
+                                                + requiredRatio + ":1 contrast ten opzichte "
+                                                + "van de achtergrond.")
                                         .location(ElementLocation.slideElement(slideNum, null,
                                                 shape.getShapeName(), "Tekstvak")).build());
-                                return; // Eén melding per dia volstaat
+                                flagged = true;
+                                break;
                             }
                         }
+                        if (flagged) break;
                     }
                 }
             }
@@ -332,12 +363,45 @@ class PptxColorContrastCheckImpl implements PresentationCheck {
         return findings;
     }
 
-    private boolean isLowContrast(java.awt.Color color) {
-        // Relative luminance calculation (simplified)
-        double luminance = (0.299 * color.getRed() + 0.587 * color.getGreen()
-                + 0.114 * color.getBlue()) / 255.0;
-        // Light text on assumed white background
-        return luminance > 0.75;
+    /**
+     * Resolves the effective background color for a slide by checking
+     * (in order): slide background fill, slide layout background, slide master background.
+     * Falls back to white if no background is explicitly set.
+     */
+    private java.awt.Color resolveSlideBackground(XSLFSlide slide, XMLSlideShow slideShow) {
+        // 1. Check slide's own background
+        XSLFBackground slideBg = slide.getBackground();
+        if (slideBg != null) {
+            java.awt.Color color = slideBg.getFillColor();
+            if (color != null) return color;
+        }
+
+        // 2. Check slide layout background
+        XSLFSlideLayout layout = slide.getSlideLayout();
+        if (layout != null) {
+            XSLFBackground layoutBg = layout.getBackground();
+            if (layoutBg != null) {
+                java.awt.Color color = layoutBg.getFillColor();
+                if (color != null) return color;
+            }
+
+            // 3. Check slide master background
+            XSLFSlideMaster master = layout.getSlideMaster();
+            if (master != null) {
+                XSLFBackground masterBg = master.getBackground();
+                if (masterBg != null) {
+                    java.awt.Color color = masterBg.getFillColor();
+                    if (color != null) return color;
+                }
+            }
+        }
+
+        // Default: assume white background
+        return java.awt.Color.WHITE;
+    }
+
+    private String colorToHex(java.awt.Color color) {
+        return String.format("%02X%02X%02X", color.getRed(), color.getGreen(), color.getBlue());
     }
 }
 
